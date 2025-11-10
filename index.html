@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Adventure - Fun Operations Game</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            transition: background 1s ease, color 1s ease;
+        }
+        body.level1 {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 50%, #dcedc1 100%);
+        }
+        body.level2 {
+            background: linear-gradient(135deg, #bdc3c7 0%, #95a5a6 50%, #ecf0f1 100%);
+        }
+        body.level3 {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 50%, #ff416c 100%);
+        }
+        body.level4 {
+            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 50%, #0099cc 100%);
+        }
+        body.level5 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+        #game {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: background 1s ease;
+        }
+        h1 {
+            transition: color 1s ease;
+        }
+        body.level1 h1 { color: #27ae60; }
+        body.level2 h1 { color: #34495e; }
+        body.level3 h1 { color: #e74c3c; }
+        body.level4 h1 { color: #3498db; }
+        body.level5 h1 { color: #9b59b6; }
+        h2 {
+            font-size: 3em;
+            color: #4ecdc4;
+            margin: 20px 0;
+            transition: color 1s ease;
+        }
+        body.level1 h2 { color: #27ae60; }
+        body.level2 h2 { color: #3498db; }
+        body.level3 h2 { color: #e67e22; }
+        body.level4 h2 { color: #1abc9c; }
+        body.level5 h2 { color: #e74c3c; }
+        button {
+            background: #96ceb4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s, color 1s ease;
+        }
+        button:hover {
+            background: #feca57;
+        }
+        #startBtn, #leaderboardBtn, #pauseBtn, #quitBtn, .mode-btn {
+            background: #ff9ff3;
+            font-size: 1.5em;
+        }
+        #startBtn:hover, #leaderboardBtn:hover, #pauseBtn:hover, #quitBtn:hover, .mode-btn:hover {
+            background: #f368e0;
+        }
+        body.level1 button:not(#startBtn):not(#leaderboardBtn):not(#pauseBtn):not(#quitBtn):not(.mode-btn) { background: #27ae60; }
+        body.level2 button:not(#startBtn):not(#leaderboardBtn):not(#pauseBtn):not(#quitBtn):not(.mode-btn) { background: #3498db; }
+        body.level3 button:not(#startBtn):not(#leaderboardBtn):not(#pauseBtn):not(#quitBtn):not(.mode-btn) { background: #e74c3c; }
+        body.level4 button:not(#startBtn):not(#leaderboardBtn):not(#pauseBtn):not(#quitBtn):not(.mode-btn) { background: #1abc9c; }
+        body.level5 button:not(#startBtn):not(#leaderboardBtn):not(#pauseBtn):not(#quitBtn):not(.mode-btn) { background: #9b59b6; }
+        body.level1 button:hover:not(#startBtn):not(#leaderboardBtn):not(#pauseBtn):not(#quitBtn):not(.mode-btn) { background: #2ecc71; }
+        body.level2 button:hover:not(#startBtn):not(#leaderboardBtn):not(#pauseBtn):not(#quitBtn):not(.mode-btn) { background: #5dade2; }
+        body.level3 button:hover:not(#startBtn):not(#leaderboardBtn):not(#pauseBtn):not(#quitBtn):not(.mode-btn) { background: #e67e22; }
+        body.level4 button:hover:not(#startBtn):not(#leaderboardBtn):not(#pauseBtn):not(#quitBtn):not(.mode-btn) { background: #16a085; }
+        body.level5 button:hover:not(#startBtn):not(#leaderboardBtn):not(#pauseBtn):not(#quitBtn):not(.mode-btn) { background: #8e44ad; }
+        #score, #time, #level, #story {
+            font-size: 1.5em;
+            font-weight: bold;
+            transition: color 1s ease;
+        }
+        body.level1 #score, body.level1 #time, body.level1 #level { color: #27ae60; }
+        body.level2 #score, body.level2 #time, body.level2 #level { color: #34495e; }
+        body.level3 #score, body.level3 #time, body.level3 #level { color: #e74c3c; }
+        body.level4 #score, body.level4 #time, body.level4 #level { color: #3498db; }
+        body.level5 #score, body.level5 #time, body.level5 #level { color: #9b59b6; }
+        #story {
+            font-size: 1.2em;
+            font-style: italic;
+            color: #7f8c8d;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(248, 249, 250, 0.8);
+            border-radius: 10px;
+            transition: color 1s ease, background 1s ease;
+        }
+        body.level1 #story { color: #2c3e50; background: rgba(46, 204, 113, 0.2); }
+        body.level2 #story { color: #2c3e50; background: rgba(52, 152, 219, 0.2); }
+        body.level3 #story { color: #2c3e50; background: rgba(231, 76, 60, 0.2); }
+        body.level4 #story { color: #2c3e50; background: rgba(26, 188, 156, 0.2); }
+        body.level5 #story { color: #2c3e50; background: rgba(155, 89, 182, 0.2); }
+        #feedback {
+            font-size: 1.5em;
+            margin: 20px 0;
+            min-height: 40px;
+        }
+        .emoji {
+            font-size: 2em;
+        }
+        #options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .option-card {
+            background: #f8f9fa;
+            border: 3px solid #45b7d1;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        .option-card:hover:not(.selected):not(.correct):not(.wrong) {
+            background: #e3f2fd;
+            transform: scale(1.05);
+        }
+        .option-card.selected {
+            background: #4ecdc4;
+            color: white;
+            border-color: #27ae60;
+        }
+        .option-card.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+            animation: pulse 0.5s;
+            cursor: default;
+        }
+        .option-card.wrong {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+            animation: shake 0.5s;
+            cursor: default;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        #levelUp {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ffd700;
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+        #levelUp p {
+            margin: 10px 0;
+            font-size: 1.2em;
+        }
+        #leaderboard {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            font-size: 1.2em;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 300px;
+            text-align: left;
+        }
+        #leaderboard h3 {
+            text-align: center;
+            color: #ff6b6b;
+        }
+        #leaderboard ul {
+            list-style: none;
+            padding: 0;
+        }
+        #leaderboard li {
+            padding: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        #namePrompt {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            font-size: 1.2em;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        #namePrompt input {
+            font-size: 1em;
+            padding: 10px;
+            border: 2px solid #45b7d1;
+            border-radius: 10px;
+            margin: 10px;
+            width: 150px;
+        }
+        #submitBtn {
+            display: none; /* Hidden since auto-submit */
+        }
+        #progress {
+            font-size: 1.2em;
+            color: #a55eea;
+            margin: 10px 0;
+        }
+        #pauseBtn, #quitBtn {
+            display: none;
+        }
+        #modeSelect {
+            display: block;
+        }
+        #modeSelect button {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+            font-size: 1.3em;
+        }
+        .paused .option-card {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="level1">
+    <div id="modeSelect">
+        <h2>Choose Your Math Quest! 🎮</h2>
+        <button class="mode-btn" onclick="selectMode('multiply')">Multiplication × 🕷️</button>
+        <button class="mode-btn" onclick="selectMode('add')">Addition + 🐜</button>
+        <button class="mode-btn" onclick="selectMode('subtract')">Subtraction - 🦁</button>
+        <button class="mode-btn" onclick="selectMode('divide')">Division ÷ ⚡</button>
+    </div>
+
+    <div id="game" style="display: none;">
+        <h1 id="gameTitle">🦸‍♂️ Math Adventure! 🦸‍♀️</h1>
+        <p id="gameDesc">Help the Math Superhero defeat math monsters! Click a card to zap the answer.</p>
+        <p>Level: <span id="level">1</span> 🌟</p>
+        <p id="story">Prepare for the Forest of Numbers, where small beasts multiply in the shadows!</p>
+        <p id="progress">Questions: <span id="questionCount">0</span>/15</p>
+        <p>Score: <span id="score">0</span> ⭐</p>
+        <p>Time Left: <span id="time">60</span>s ⏰</p>
+        <h2 id="question">Click to Begin!</h2>
+        <div id="options"></div>
+        <br>
+        <button id="submitBtn" onclick="checkAnswer()" disabled>Submit Selected! 🚀</button>
+        <p id="feedback"></p>
+    </div>
+    <br>
+    <button id="startBtn" onclick="startGame()" style="display: none;">Start Adventure! 🎮</button>
+    <button id="pauseBtn" onclick="togglePause()" style="display: none;">⏸️ Pause</button>
+    <button id="quitBtn" onclick="quitGame()" style="display: none;">🚪 Quit Adventure</button>
+    <button id="leaderboardBtn" onclick="showLeaderboard()" style="display: none;">View Leaderboard 🏆</button>
+
+    <div id="levelUp">
+        <div>Level Transition! 🌟</div>
+        <p id="levelUpText"></p>
+        <p>⏰ Full energy restored! Timer reset to 60s! ⚡</p>
+        <p>Quest Continues... Loading new realm...</p>
+        <button onclick="closeLevelUp()">Enter the Next Realm! ⚔️</button>
+    </div>
+
+    <div id="leaderboard">
+        <h3>Top Heroes 🏆</h3>
+        <ul id="leaderboardList"></ul>
+        <button onclick="closeLeaderboard()">Close</button>
+    </div>
+
+    <div id="namePrompt">
+        <p>New High Score: <span id="highScore"></span>! Enter your hero name:</p>
+        <input type="text" id="playerName" placeholder="Your Name" maxlength="20" />
+        <br>
+        <button onclick="saveScore()">Save & Close</button>
+    </div>
+
+    <script>
+        let score = 0;
+        let timeLeft = 60;
+        let timerInterval;
+        let currentQuestion = { a: 0, b: 0, ans: 0 };
+        let selectedOption = null;
+        let gameActive = false;
+        let isPaused = false;
+        let audioContext;
+        let currentLevel = 1;
+        let questionsInLevel = 0;
+        let currentMode = 'multiply';
+
+        const levels = [
+            { id: 1, maxMult: 5, story: "Prepare for the Forest of Numbers, where small beasts multiply in the shadows! 🌳", theme: "level1" },
+            { id: 2, maxMult: 8, story: "Climb the Mountain of Multiples! Tougher trolls await your calculations. 🏔️", theme: "level2" },
+            { id: 3, maxMult: 12, story: "Battle the Dragon of Doubles in the Volcano of Victory! Your ultimate test! 🔥🐉", theme: "level3" },
+            { id: 4, maxMult: 12, story: "Dive into the Ocean of Odds! Sirens sing sums that challenge the deep! 🌊🧜‍♀️", theme: "level4" },
+            { id: 5, maxMult: 12, story: "Ascend to the Stars of Supremacy! Cosmic creatures crave your cosmic computations! ⭐🪐", theme: "level5" }
+        ];
+
+        const ops = {
+            multiply: { symbol: '×', emoji: '🕷️' },
+            add: { symbol: '+', emoji: '🐜' },
+            subtract: { symbol: '-', emoji: '🦁' },
+            divide: { symbol: '÷', emoji: '⚡' }
+        };
+
+        function selectMode(mode) {
+            currentMode = mode;
+            document.getElementById('modeSelect').style.display = 'none';
+            document.getElementById('game').style.display = 'block';
+            document.getElementById('startBtn').style.display = 'inline-block';
+        }
+
+        function initAudio() {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        function playSound(frequency, duration, type = 'sine') {
+            if (!audioContext) initAudio();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.frequency.value = frequency;
+            oscillator.type = type;
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        function playCorrectSound() {
+            playSound(523, 0.2);
+            setTimeout(() => playSound(659, 0.2), 200);
+        }
+
+        function playWrongSound() {
+            playSound(659, 0.2);
+            setTimeout(() => playSound(523, 0.2), 200);
+        }
+
+        function playStartSound() {
+            playSound(392, 0.1);
+            setTimeout(() => playSound(440, 0.1), 100);
+            setTimeout(() => playSound(494, 0.2), 200);
+        }
+
+        function playLevelUpSound() {
+            playSound(440, 0.1);
+            setTimeout(() => playSound(523, 0.1), 100);
+            setTimeout(() => playSound(659, 0.3), 200);
+        }
+
+        function generateOptions() {
+            const options = [currentQuestion.ans];
+            const levelData = levels.find(l => l.id === currentLevel);
+            const maxWrong = levelData.maxMult * 12;
+            while (options.length < 4) {
+                const wrong = Math.floor(Math.random() * maxWrong) + 1;
+                if (!options.includes(wrong) && wrong > 0) options.push(wrong);
+            }
+            options.sort(() => Math.random() - 0.5);
+            return options;
+        }
+
+        function renderOptions() {
+            const options = generateOptions();
+            const container = document.getElementById('options');
+            container.innerHTML = '';
+            options.forEach(num => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                card.innerText = num;
+                if (!isPaused) {
+                    card.onclick = () => selectOption(card, num);
+                }
+                container.appendChild(card);
+            });
+            selectedOption = null;
+        }
+
+        function selectOption(card, num) {
+            if (!gameActive || isPaused) return;
+            document.querySelectorAll('.option-card').forEach(c => {
+                c.classList.remove('selected', 'correct', 'wrong');
+                c.onclick = () => selectOption(c, parseInt(c.innerText));
+            });
+            card.classList.add('selected');
+            selectedOption = num;
+            setTimeout(() => checkAnswer(), 100);
+        }
+
+        function checkAnswer() {
+            if (!selectedOption || !gameActive || isPaused) return;
+            const feedback = document.getElementById('feedback');
+            const cards = document.querySelectorAll('.option-card');
+            
+            cards.forEach(card => {
+                const num = parseInt(card.innerText);
+                if (num === currentQuestion.ans) {
+                    card.classList.add('correct');
+                } else if (num === selectedOption && selectedOption !== currentQuestion.ans) {
+                    card.classList.add('wrong');
+                }
+                card.onclick = null;
+            });
+            
+            if (selectedOption === currentQuestion.ans) {
+                score++;
+                questionsInLevel++;
+                feedback.innerHTML = 'Correct! 🎉 +1 Star!';
+                feedback.style.color = '#27ae60';
+                playCorrectSound();
+                updateScore();
+                updateProgress();
+                checkLevelUp();
+                feedback.style.transform = 'scale(1.1)';
+                setTimeout(() => { feedback.style.transform = 'scale(1)'; }, 200);
+            } else {
+                feedback.innerHTML = `Oops! It's ${currentQuestion.ans} ❌ Try again!`;
+                feedback.style.color = '#e74c3c';
+                playWrongSound();
+            }
+            
+            setTimeout(() => {
+                if (gameActive && !isPaused) {
+                    generateQuestion();
+                    feedback.innerHTML = '';
+                }
+            }, 1500);
+        }
+
+        function checkLevelUp() {
+            if (questionsInLevel >= 15 && currentLevel < levels.length) {
+                currentLevel++;
+                const levelData = levels.find(l => l.id === currentLevel);
+                document.getElementById('levelUpText').innerText = `Conquering Level ${currentLevel - 1}! Entering ${levelData.story.split('!')[0]}!`;
+                
+                // Pause timer during transition
+                clearInterval(timerInterval);
+                
+                document.getElementById('levelUp').style.display = 'block';
+                playLevelUpSound();
+            }
+        }
+
+        function closeLevelUp() {
+            document.getElementById('levelUp').style.display = 'none';
+            // Transition to new theme
+            document.body.className = levels[currentLevel - 1].theme;
+            // Update level and story
+            const levelData = levels[currentLevel - 1];
+            document.getElementById('level').innerText = currentLevel;
+            document.getElementById('story').innerText = levelData.story;
+            // Reset questions and timer
+            questionsInLevel = 0;
+            timeLeft = 60;
+            updateProgress();
+            updateTimer();
+            // Restart timer
+            timerInterval = setInterval(() => {
+                if (!isPaused) {
+                    timeLeft--;
+                    updateTimer();
+                }
+            }, 1000);
+            // Generate new question
+            generateQuestion();
+        }
+
+        function generateQuestion() {
+            const levelData = levels.find(l => l.id === currentLevel);
+            let a, b;
+            const op = ops[currentMode];
+            switch (currentMode) {
+                case 'multiply':
+                    a = Math.floor(Math.random() * levelData.maxMult) + 1;
+                    b = Math.floor(Math.random() * levelData.maxMult) + 1;
+                    currentQuestion.ans = a * b;
+                    break;
+                case 'add':
+                    a = Math.floor(Math.random() * levelData.maxMult) + 1;
+                    b = Math.floor(Math.random() * levelData.maxMult) + 1;
+                    currentQuestion.ans = a + b;
+                    break;
+                case 'subtract':
+                    a = Math.floor(Math.random() * levelData.maxMult * 2) + 1;
+                    b = Math.floor(Math.random() * a) + 1;
+                    currentQuestion.ans = a - b;
+                    break;
+                case 'divide':
+                    b = Math.floor(Math.random() * levelData.maxMult) + 1;
+                    const q = Math.floor(Math.random() * levelData.maxMult) + 1;
+                    a = b * q;
+                    currentQuestion.ans = q;
+                    break;
+            }
+            currentQuestion.a = a;
+            currentQuestion.b = b;
+            document.getElementById('question').innerHTML = `${a} ${op.symbol} ${b} = ?`;
+            renderOptions();
+        }
+
+        function updateScore() {
+            document.getElementById('score').innerText = score;
+        }
+
+        function updateProgress() {
+            document.getElementById('questionCount').innerText = questionsInLevel;
+        }
+
+        function updateTimer() {
+            document.getElementById('time').innerText = timeLeft;
+            if (timeLeft <= 0) {
+                endGame();
+            }
+        }
+
+        function togglePause() {
+            isPaused = !isPaused;
+            if (isPaused) {
+                clearInterval(timerInterval);
+                document.getElementById('pauseBtn').innerText = '▶️ Resume';
+                document.getElementById('quitBtn').style.display = 'inline-block';
+                document.body.classList.add('paused');
+                document.querySelectorAll('.option-card').forEach(card => {
+                    card.style.pointerEvents = 'none';
+                    card.style.opacity = '0.5';
+                });
+            } else {
+                document.getElementById('pauseBtn').innerText = '⏸️ Pause';
+                document.getElementById('quitBtn').style.display = 'none';
+                document.body.classList.remove('paused');
+                document.querySelectorAll('.option-card').forEach(card => {
+                    card.style.pointerEvents = 'auto';
+                    card.style.opacity = '1';
+                });
+                // Reload new question on resume
+                generateQuestion();
+                // Restart timer
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    updateTimer();
+                }, 1000);
+            }
+        }
+
+        function quitGame() {
+            gameActive = false;
+            clearInterval(timerInterval);
+            document.getElementById('pauseBtn').style.display = 'none';
+            document.getElementById('quitBtn').style.display = 'none';
+            document.getElementById('leaderboardBtn').style.display = 'block';
+            document.body.classList.remove('paused');
+            document.getElementById('game').style.display = 'none';
+            document.getElementById('modeSelect').style.display = 'block';
+            // Reset variables for new game
+            score = 0;
+            timeLeft = 60;
+            currentLevel = 1;
+            questionsInLevel = 0;
+            isPaused = false;
+            updateScore();
+            updateProgress();
+            updateTimer();
+        }
+
+        function startGame() {
+            score = 0;
+            timeLeft = 60;
+            currentLevel = 1;
+            questionsInLevel = 0;
+            isPaused = false;
+            gameActive = true;
+            const initialLevel = levels[0];
+            document.body.className = initialLevel.theme;
+            document.getElementById('level').innerText = 1;
+            document.getElementById('story').innerText = initialLevel.story;
+            const op = ops[currentMode];
+            document.getElementById('gameTitle').innerText = `🦸‍♂️ ${currentMode.charAt(0).toUpperCase() + currentMode.slice(1)} Math Adventure! 🦸‍♀️`;
+            document.getElementById('gameDesc').innerText = `Help the Math Superhero defeat ${currentMode} math monsters ${op.emoji}! Click a card to zap the answer.`;
+            updateScore();
+            updateProgress();
+            playStartSound();
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('pauseBtn').style.display = 'block';
+            document.getElementById('quitBtn').style.display = 'none';
+            document.getElementById('leaderboardBtn').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'none';
+            generateQuestion();
+            
+            timerInterval = setInterval(() => {
+                if (!isPaused) {
+                    timeLeft--;
+                    updateTimer();
+                }
+            }, 1000);
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(timerInterval);
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('pauseBtn').style.display = 'none';
+            document.getElementById('quitBtn').style.display = 'none';
+            playWrongSound();
+            const finalLevel = levels.find(l => l.id === currentLevel);
+            let message = `Epic Quest Complete! You reached Level ${currentLevel} and solved ${score} puzzles! 🏆`;
+            if (score >= 60) message += '\nLegendary Superhero! 🌟';
+            else if (score >= 45) message += '\nEpic Hero! 💪';
+            else if (score >= 30) message += '\nBrave Adventurer! ⚔️';
+            else message += '\nThe adventure begins... Keep training! 📚';
+            message += `\nIn the ${finalLevel.story.split('!')[0]}...`;
+            alert(message);
+            checkHighScore(score);
+            document.getElementById('startBtn').style.display = 'block';
+            document.getElementById('leaderboardBtn').style.display = 'block';
+            document.getElementById('game').style.display = 'none';
+            document.getElementById('modeSelect').style.display = 'block';
+        }
+
+        function checkHighScore(finalScore) {
+            let leaderboard = JSON.parse(localStorage.getItem('mathAdventureLeaderboard')) || [];
+            const isHighScore = leaderboard.length < 5 || finalScore > Math.min(...leaderboard.map(entry => entry.score));
+            if (isHighScore) {
+                document.getElementById('highScore').innerText = finalScore;
+                document.getElementById('namePrompt').style.display = 'block';
+                document.getElementById('playerName').focus();
+            } else {
+                showLeaderboard();
+            }
+        }
+
+        function saveScore() {
+            const name = document.getElementById('playerName').value.trim() || 'Anonymous Hero';
+            let leaderboard = JSON.parse(localStorage.getItem('mathAdventureLeaderboard')) || [];
+            leaderboard.push({ name, score: score, mode: currentMode });
+            leaderboard.sort((a, b) => b.score - a.score);
+            leaderboard = leaderboard.slice(0, 5);
+            localStorage.setItem('mathAdventureLeaderboard', JSON.stringify(leaderboard));
+            document.getElementById('namePrompt').style.display = 'none';
+            showLeaderboard();
+        }
+
+        function showLeaderboard() {
+            const leaderboard = JSON.parse(localStorage.getItem('mathAdventureLeaderboard')) || [];
+            const list = document.getElementById('leaderboardList');
+            list.innerHTML = '';
+            leaderboard.forEach((entry, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `${index + 1}. ${entry.name} (${entry.mode}): ${entry.score} ⭐`;
+                list.appendChild(li);
+            });
+            if (leaderboard.length === 0) {
+                list.innerHTML = '<li>No heroes yet! Be the first!</li>';
+            }
+            document.getElementById('leaderboard').style.display = 'block';
+        }
+
+        function closeLeaderboard() {
+            document.getElementById('leaderboard').style.display = 'none';
+        }
+
+        document.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && document.getElementById('namePrompt').style.display === 'block') {
+                saveScore();
+            }
+        });
+
+        initAudio();
+    </script>
+</body>
+</html>
